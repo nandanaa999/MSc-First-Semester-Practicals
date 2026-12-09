@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothing Collection - Rent & Wear</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        RENT <span>& WEAR</span>
+    </a>
+
+    <nav id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="clothing.html" style="color: #93593b;">Clothing Collection</a>
+    </nav>
+
+    <div id="nav-user-area">
+        <a href="auth.html" class="nav-button">Sign In / Sign Up</a>
+    </div>
+</header>
+
+
+<section class="page-title">
+    <p class="cursive">Our Wardrobe</p>
+    <h1>CLOTHING COLLECTION</h1>
+    <p>
+        Explore our curated collection of 20 designer outfits for weddings, parties, and formal galas. All carousels scroll smoothly and automatically.
+    </p>
+
+    <!-- Quick Navigation Category Pills -->
+    <div class="category-nav-pills">
+        <a href="#dresses-section" class="category-pill">👗 Dresses (5)</a>
+        <a href="#sarees-section" class="category-pill">🥻 Sarees (5)</a>
+        <a href="#suits-section" class="category-pill">👔 Suits (5)</a>
+        <a href="#sherwanis-section" class="category-pill">👑 Sherwanis (5)</a>
+    </div>
+</section>
+
+
+<!-- ==================== 1. DRESSES CAROUSEL ==================== -->
+<section class="carousel-section" id="dresses-section">
+    <div class="category-header">
+        <h2 class="category-title">
+            👗 Dresses
+            <span class="category-badge">5 Available Outfits</span>
+        </h2>
+        <div class="carousel-controls">
+            <span class="autoplay-indicator">Auto</span>
+            <button type="button" class="carousel-btn prev-btn" aria-label="Previous Dress" onclick="scrollCarousel('dresses-track', -1)">❮</button>
+            <button type="button" class="carousel-btn next-btn" aria-label="Next Dress" onclick="scrollCarousel('dresses-track', 1)">❯</button>
+        </div>
+    </div>
+
+    <div class="carousel-container">
+        <div class="carousel-track" id="dresses-track">
+
+            <!-- Card 1: Evening Dress -->
+            <div class="clothing-card">
+                <div>
+                    <img src="dress_evening.jpg" alt="Evening Dress">
+                    <h3>Evening Dress</h3>
+                    <p>Elegant floor-length gown tailored for gala dinners and prestigious celebrations.</p>
+                </div>
+                <div>
+                    <p class="price">₹600 / day</p>
+                    <button onclick="showDetails('dress1')">View Details</button>
+                    <div id="dress1" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> Parties & gala dinners</p>
+                        <a href="rent.html?item=Evening%20Dress" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Party Dress -->
+            <div class="clothing-card">
+                <div>
+                    <img src="dress_party.jpg" alt="Party Dress">
+                    <h3>Party Dress</h3>
+                    <p>Modern silhouette dress with sparkling accents perfect for birthday parties and celebrations.</p>
+                </div>
+                <div>
+                    <p class="price">₹649 / day</p>
+                    <button onclick="showDetails('dress2')">View Details</button>
+                    <div id="dress2" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> Cocktail parties & celebrations</p>
+                        <a href="rent.html?item=Party%20Dress" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Velvet Cocktail Dress -->
+            <div class="clothing-card">
+                <div>
+                    <img src="dress_cocktail.jpg" alt="Velvet Cocktail Dress">
+                    <h3>Velvet Cocktail Dress</h3>
+                    <p>Luxurious emerald green velvet wrap dress with sweetheart neckline and shimmering detail.</p>
+                </div>
+                <div>
+                    <p class="price">₹899 / day</p>
+                    <button onclick="showDetails('dress3')">View Details</button>
+                    <div id="dress3" class="details">
+                        <p><b>Sizes:</b> XS, S, M, L</p>
+                        <p><b>Occasion:</b> Red carpet & evening galas</p>
+                        <a href="rent.html?item=Velvet%20Cocktail%20Dress" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Floral Maxi Dress -->
+            <div class="clothing-card">
+                <div>
+                    <img src="dress_maxi.jpg" alt="Floral Maxi Dress">
+                    <h3>Floral Maxi Dress</h3>
+                    <p>Breezy pastel tiered chiffon maxi dress with delicate floral prints and flattering belt.</p>
+                </div>
+                <div>
+                    <p class="price">₹549 / day</p>
+                    <button onclick="showDetails('dress4')">View Details</button>
+                    <div id="dress4" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> Brunches, sundowners & garden parties</p>
+                        <a href="rent.html?item=Floral%20Maxi%20Dress" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Sequined Mermaid Gown (NEW) -->
+            <div class="clothing-card">
+                <div>
+                    <img src="dress_mermaid.jpg" alt="Sequined Mermaid Gown">
+                    <h3>Sequined Mermaid Gown</h3>
+                    <p>Dazzling rose gold sequin couture gown with sweeping trumpet train and sweetheart bust.</p>
+                </div>
+                <div>
+                    <p class="price">₹949 / day</p>
+                    <button onclick="showDetails('dress5')">View Details</button>
+                    <div id="dress5" class="details">
+                        <p><b>Sizes:</b> XS, S, M, L</p>
+                        <p><b>Occasion:</b> Prom nights, red carpets & grand balls</p>
+                        <a href="rent.html?item=Sequined%20Mermaid%20Gown" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="carousel-dots" id="dresses-dots"></div>
+</section>
+
+
+<!-- ==================== 2. SAREES CAROUSEL ==================== -->
+<section class="carousel-section" id="sarees-section">
+    <div class="category-header">
+        <h2 class="category-title">
+            🥻 Sarees
+            <span class="category-badge">5 Available Outfits</span>
+        </h2>
+        <div class="carousel-controls">
+            <span class="autoplay-indicator">Auto</span>
+            <button type="button" class="carousel-btn prev-btn" aria-label="Previous Saree" onclick="scrollCarousel('sarees-track', -1)">❮</button>
+            <button type="button" class="carousel-btn next-btn" aria-label="Next Saree" onclick="scrollCarousel('sarees-track', 1)">❯</button>
+        </div>
+    </div>
+
+    <div class="carousel-container">
+        <div class="carousel-track" id="sarees-track">
+
+            <!-- Card 1: Designer Saree -->
+            <div class="clothing-card">
+                <div>
+                    <img src="saree_designer.jpg" alt="Designer Saree">
+                    <h3>Designer Saree</h3>
+                    <p>Modern designer drape featuring rich border embroidery, ideal for contemporary festivities.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,300 / day</p>
+                    <button onclick="showDetails('saree1')">View Details</button>
+                    <div id="saree1" class="details">
+                        <p><b>Size:</b> Free Size (Unstitched Blouse)</p>
+                        <p><b>Occasion:</b> Weddings and festivals</p>
+                        <a href="rent.html?item=Designer%20Saree" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Silk Saree -->
+            <div class="clothing-card">
+                <div>
+                    <img src="saree_silk.jpg" alt="Silk Saree">
+                    <h3>Silk Saree</h3>
+                    <p>Timeless lustrous South silk saree crafted for traditional family ceremonies and rituals.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,099 / day</p>
+                    <button onclick="showDetails('saree2')">View Details</button>
+                    <div id="saree2" class="details">
+                        <p><b>Size:</b> Free Size</p>
+                        <p><b>Occasion:</b> Traditional ceremonies</p>
+                        <a href="rent.html?item=Silk%20Saree" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Banarasi Brocade Saree -->
+            <div class="clothing-card">
+                <div>
+                    <img src="saree_banarasi.jpg" alt="Banarasi Brocade Saree">
+                    <h3>Banarasi Brocade Saree</h3>
+                    <p>Opulent royal blue silk weave embellished with golden zari floral jaal and grand pallu.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,499 / day</p>
+                    <button onclick="showDetails('saree3')">View Details</button>
+                    <div id="saree3" class="details">
+                        <p><b>Size:</b> Free Size</p>
+                        <p><b>Occasion:</b> Royal weddings & grand celebrations</p>
+                        <a href="rent.html?item=Banarasi%20Brocade%20Saree" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Georgette Sequin Saree -->
+            <div class="clothing-card">
+                <div>
+                    <img src="saree_georgette.jpg" alt="Georgette Sequin Saree">
+                    <h3>Georgette Sequin Saree</h3>
+                    <p>Shimmering blush rose georgette drape with delicate self-sequin embroidery and scalloped border.</p>
+                </div>
+                <div>
+                    <p class="price">₹999 / day</p>
+                    <button onclick="showDetails('saree4')">View Details</button>
+                    <div id="saree4" class="details">
+                        <p><b>Size:</b> Free Size</p>
+                        <p><b>Occasion:</b> Sangeet night, cocktails & receptions</p>
+                        <a href="rent.html?item=Georgette%20Sequin%20Saree" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Kanjivaram Temple Saree (NEW) -->
+            <div class="clothing-card">
+                <div>
+                    <img src="saree_kanjivaram.jpg" alt="Kanjivaram Temple Saree">
+                    <h3>Kanjivaram Temple Saree</h3>
+                    <p>Majestic crimson red pure mulberry silk adorned with authentic gold zari temple borders.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,649 / day</p>
+                    <button onclick="showDetails('saree5')">View Details</button>
+                    <div id="saree5" class="details">
+                        <p><b>Size:</b> Free Size</p>
+                        <p><b>Occasion:</b> Traditional weddings & sacred celebrations</p>
+                        <a href="rent.html?item=Kanjivaram%20Temple%20Saree" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="carousel-dots" id="sarees-dots"></div>
+</section>
+
+
+<!-- ==================== 3. SUITS CAROUSEL ==================== -->
+<section class="carousel-section" id="suits-section">
+    <div class="category-header">
+        <h2 class="category-title">
+            👔 Suits
+            <span class="category-badge">5 Available Outfits</span>
+        </h2>
+        <div class="carousel-controls">
+            <span class="autoplay-indicator">Auto</span>
+            <button type="button" class="carousel-btn prev-btn" aria-label="Previous Suit" onclick="scrollCarousel('suits-track', -1)">❮</button>
+            <button type="button" class="carousel-btn next-btn" aria-label="Next Suit" onclick="scrollCarousel('suits-track', 1)">❯</button>
+        </div>
+    </div>
+
+    <div class="carousel-container">
+        <div class="carousel-track" id="suits-track">
+
+            <!-- Card 1: Formal Suit -->
+            <div class="clothing-card">
+                <div>
+                    <img src="suit_formal.jpg" alt="Formal Suit">
+                    <h3>Formal Suit</h3>
+                    <p>Clean-cut professional two-piece suit crafted from premium wool-blend fabric for business summits.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,599 / day</p>
+                    <button onclick="showDetails('suit1')">View Details</button>
+                    <div id="suit1" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> Corporate galas & formal occasions</p>
+                        <a href="rent.html?item=Formal%20Suit" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Party Suit -->
+            <div class="clothing-card">
+                <div>
+                    <img src="suit_party.jpg" alt="Party Suit">
+                    <h3>Party Suit</h3>
+                    <p>Sharp and contemporary blazer suit with modern lapels suited for evenings and celebrations.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,299 / day</p>
+                    <button onclick="showDetails('suit2')">View Details</button>
+                    <div id="suit2" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> Evening parties & celebration dinners</p>
+                        <a href="rent.html?item=Party%20Suit" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Classic Tuxedo Suit -->
+            <div class="clothing-card">
+                <div>
+                    <img src="suit_tuxedo.jpg" alt="Classic Tuxedo Suit">
+                    <h3>Classic Tuxedo Suit</h3>
+                    <p>Impeccable midnight black tuxedo with satin shawl lapel, matching trousers, and bow tie.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,899 / day</p>
+                    <button onclick="showDetails('suit3')">View Details</button>
+                    <div id="suit3" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> Black-tie galas & red carpet receptions</p>
+                        <a href="rent.html?item=Classic%20Tuxedo%20Suit" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Royal Bandhgala Suit -->
+            <div class="clothing-card">
+                <div>
+                    <img src="suit_bandhgala.jpg" alt="Royal Bandhgala Suit">
+                    <h3>Royal Bandhgala Suit</h3>
+                    <p>Heritage royal blue velvet Jodhpuri suit finished with embossed golden crest buttons.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,449 / day</p>
+                    <button onclick="showDetails('suit4')">View Details</button>
+                    <div id="suit4" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> Royal receptions & celebratory dinners</p>
+                        <a href="rent.html?item=Royal%20Bandhgala%20Suit" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Double-Breasted Check Suit (NEW) -->
+            <div class="clothing-card">
+                <div>
+                    <img src="suit_doublebreasted.jpg" alt="Double-Breasted Check Suit">
+                    <h3>Double-Breasted Check Suit</h3>
+                    <p>Sophisticated charcoal Italian check wool suit with wide peaked lapels and silk pocket square.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,699 / day</p>
+                    <button onclick="showDetails('suit5')">View Details</button>
+                    <div id="suit5" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> High-fashion summits & winter galas</p>
+                        <a href="rent.html?item=Double-Breasted%20Check%20Suit" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="carousel-dots" id="suits-dots"></div>
+</section>
+
+
+<!-- ==================== 4. SHERWANIS CAROUSEL ==================== -->
+<section class="carousel-section" id="sherwanis-section">
+    <div class="category-header">
+        <h2 class="category-title">
+            👑 Sherwanis
+            <span class="category-badge">5 Available Outfits</span>
+        </h2>
+        <div class="carousel-controls">
+            <span class="autoplay-indicator">Auto</span>
+            <button type="button" class="carousel-btn prev-btn" aria-label="Previous Sherwani" onclick="scrollCarousel('sherwanis-track', -1)">❮</button>
+            <button type="button" class="carousel-btn next-btn" aria-label="Next Sherwani" onclick="scrollCarousel('sherwanis-track', 1)">❯</button>
+        </div>
+    </div>
+
+    <div class="carousel-container">
+        <div class="carousel-track" id="sherwanis-track">
+
+            <!-- Card 1: Wedding Sherwani -->
+            <div class="clothing-card">
+                <div>
+                    <img src="sherwani_wedding.jpg" alt="Wedding Sherwani">
+                    <h3>Wedding Sherwani</h3>
+                    <p>Grand regal sherwani with traditional zardozi embroidery and matching dupatta for grooms.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,999 / day</p>
+                    <button onclick="showDetails('sherwani1')">View Details</button>
+                    <div id="sherwani1" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> Weddings and main marriage ceremonies</p>
+                        <a href="rent.html?item=Wedding%20Sherwani" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Classic Sherwani -->
+            <div class="clothing-card">
+                <div>
+                    <img src="sherwani_classic.jpg" alt="Classic Sherwani">
+                    <h3>Classic Sherwani</h3>
+                    <p>Aristocratic self-textured silk sherwani with refined button styling for traditional festivities.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,699 / day</p>
+                    <button onclick="showDetails('sherwani2')">View Details</button>
+                    <div id="sherwani2" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> Festivals & wedding receptions</p>
+                        <a href="rent.html?item=Classic%20Sherwani" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Indo-Western Sherwani -->
+            <div class="clothing-card">
+                <div>
+                    <img src="sherwani_indowestern.jpg" alt="Indo-Western Sherwani">
+                    <h3>Indo-Western Sherwani</h3>
+                    <p>Cutting-edge asymmetrical wine velvet jacket with drape cowl kurta and antique zari border.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,799 / day</p>
+                    <button onclick="showDetails('sherwani3')">View Details</button>
+                    <div id="sherwani3" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> Sangeet nights, mehendi & cocktails</p>
+                        <a href="rent.html?item=Indo-Western%20Sherwani" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Royal Embroidered Sherwani -->
+            <div class="clothing-card">
+                <div>
+                    <img src="sherwani_embroidered.jpg" alt="Royal Embroidered Sherwani">
+                    <h3>Royal Embroidered Sherwani</h3>
+                    <p>Heritage ivory raw silk masterwork with delicate pearl embroidery, royal stole, and turban.</p>
+                </div>
+                <div>
+                    <p class="price">₹2,199 / day</p>
+                    <button onclick="showDetails('sherwani4')">View Details</button>
+                    <div id="sherwani4" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> Grand weddings & royal baraat ceremonies</p>
+                        <a href="rent.html?item=Royal%20Embroidered%20Sherwani" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Pastel Floral Sherwani (NEW) -->
+            <div class="clothing-card">
+                <div>
+                    <img src="sherwani_pastel.jpg" alt="Pastel Floral Sherwani">
+                    <h3>Pastel Floral Sherwani</h3>
+                    <p>Fresh mint green silk sherwani adorned with blush floral resham embroidery and royal safa.</p>
+                </div>
+                <div>
+                    <p class="price">₹1,849 / day</p>
+                    <button onclick="showDetails('sherwani5')">View Details</button>
+                    <div id="sherwani5" class="details">
+                        <p><b>Sizes:</b> S, M, L, XL</p>
+                        <p><b>Occasion:</b> Daytime weddings, haldi & sundowner mehendi</p>
+                        <a href="rent.html?item=Pastel%20Floral%20Sherwani" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="carousel-dots" id="sherwanis-dots"></div>
+</section>
+
+
+<section class="cta">
+    <h2>Ready to rent your dream outfit?</h2>
+    <p style="color: #ead8d5; margin-bottom: 20px;">Book in minutes, wear with style, and enjoy effortless returns.</p>
+    <a href="rent.html" class="button" style="background-color: white; color: #542b2b;">
+        Proceed to Rental Form →
+    </a>
+</section>
+
+
+<footer>
+    <p>© 2026 Rent & Wear · Luxury Fashion On-Demand</p>
+</footer>
+
+</body>
+
+</html>

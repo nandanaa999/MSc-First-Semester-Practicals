@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Access - Rent & Wear</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            RENT <span>& WEAR</span>
+        </a>
+        <nav id="main-nav">
+            <a href="index.html">Home</a>
+            <a href="clothing.html">Clothing Collection</a>
+        </nav>
+        <div id="nav-user-area">
+            <a href="auth.html" class="nav-button">Sign In / Sign Up</a>
+        </div>
+    </header>
+
+    <div class="auth-page-container">
+        <!-- Notification banner for url query params -->
+        <div id="auth-alert" style="display: none;"></div>
+
+        <div class="auth-card">
+            <!-- Tabs to toggle between Login and Sign Up -->
+            <div class="auth-tabs">
+                <button type="button" id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">
+                    Log In
+                </button>
+                <button type="button" id="tab-signup" class="auth-tab" onclick="switchAuthTab('signup')">
+                    Sign Up
+                </button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div id="login-container">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Enter your credentials to access your account.</p>
+                </div>
+
+                <form action="rental" method="POST" id="loginForm">
+                    <input type="hidden" name="action" value="login">
+                    <input type="hidden" name="redirect" id="login-redirect" value="">
+
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" name="username" placeholder="e.g. admin or customer1" required autocomplete="username">
+
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" placeholder="••••••••" required autocomplete="current-password">
+
+                    <button type="submit" class="button" style="width: 100%; margin-top: 15px; border-radius: 4px; padding: 12px;">
+                        Log In to Account
+                    </button>
+                </form>
+
+                <div class="auth-helper-box">
+                    <strong>Demo Accounts:</strong>
+                    <div style="margin-top: 6px; font-size: 13px;">
+                        <div>🛡️ <strong>Admin:</strong> <code>admin</code> / <code>admin123</code> (Store manager)</div>
+                        <div style="margin-top: 4px;">👤 <strong>Customer:</strong> <code>customer1</code> / <code>pass123</code> (Standard customer)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIGN UP FORM -->
+            <div id="signup-container" style="display: none;">
+                <div class="auth-header">
+                    <h2>Create an Account</h2>
+                    <p>Quick sign up. Rent outfits right after joining!</p>
+                </div>
+
+                <form action="rental" method="POST" id="signupForm" onsubmit="return validateSignup(event)">
+                    <input type="hidden" name="action" value="signup">
+                    <input type="hidden" name="redirect" id="signup-redirect" value="">
+                    <!-- Automatically registers as user (customer) role -->
+                    <input type="hidden" name="role" value="user">
+
+                    <label for="signup-username">Username *</label>
+                    <input type="text" id="signup-username" name="username" placeholder="Choose a username (min 3 characters)" required minlength="3">
+
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" name="email" placeholder="you@example.com (optional)">
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="signup-password">Password *</label>
+                            <input type="password" id="signup-password" name="password" placeholder="Min 4 characters" required minlength="4">
+                        </div>
+                        <div>
+                            <label for="signup-confirm-password">Confirm Password *</label>
+                            <input type="password" id="signup-confirm-password" name="confirm_password" placeholder="Repeat password" required minlength="4">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="button" style="width: 100%; margin-top: 18px; border-radius: 4px; padding: 12px; font-size: 15px;">
+                        Create Account & Rent Now →
+                    </button>
+                </form>
+
+                <p style="text-align: center; font-size: 12px; color: #736762; margin-top: 15px;">
+                    💡 Full Name, Phone number & Delivery Address can be filled directly when booking your outfit on the Rent Now page.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Rent & Wear</p>
+    </footer>
+
+    <script>
+        // Check URL parameters for alerts and redirects
+        document.addEventListener("DOMContentLoaded", function() {
+            const params = new URLSearchParams(window.location.search);
+            const alertBox = document.getElementById("auth-alert");
+
+            if (params.get("error") === "admin_only") {
+                alertBox.style.display = "block";
+                alertBox.className = "auth-alert warning";
+                alertBox.innerHTML = "<strong>Access Denied:</strong> 'All Bookings' is restricted to Administrators only. Please log in with an <strong>Admin</strong> role account.";
+            } else if (params.get("error") === "user_only") {
+                alertBox.style.display = "block";
+                alertBox.className = "auth-alert warning";
+                alertBox.innerHTML = "<strong>Notice:</strong> Please sign in with a Customer ('user') account to rent outfits.";
+            } else if (params.get("error") === "login_required") {
+                alertBox.style.display = "block";
+                alertBox.className = "auth-alert info";
+                alertBox.innerHTML = "<strong>Authentication Required:</strong> Please sign in or register to proceed.";
+            } else if (params.get("logged_out") === "true") {
+                alertBox.style.display = "block";
+                alertBox.className = "auth-alert success";
+                alertBox.innerHTML = "<strong>Success:</strong> You have been successfully signed out.";
+            }
+
+            const redirect = params.get("redirect");
+            if (redirect) {
+                document.getElementById("login-redirect").value = redirect;
+                const signupRedirect = document.getElementById("signup-redirect");
+                if (signupRedirect) signupRedirect.value = redirect;
+            }
+
+            if (params.get("tab") === "signup") {
+                switchAuthTab("signup");
+            }
+        });
+
+        function switchAuthTab(tab) {
+            const loginTab = document.getElementById("tab-login");
+            const signupTab = document.getElementById("tab-signup");
+            const loginContainer = document.getElementById("login-container");
+            const signupContainer = document.getElementById("signup-container");
+
+            if (tab === "login") {
+                loginTab.classList.add("active");
+                signupTab.classList.remove("active");
+                loginContainer.style.display = "block";
+                signupContainer.style.display = "none";
+            } else {
+                signupTab.classList.add("active");
+                loginTab.classList.remove("active");
+                signupContainer.style.display = "block";
+                loginContainer.style.display = "none";
+            }
+        }
+
+        function validateSignup(e) {
+            const pass = document.getElementById("signup-password").value;
+            const confirm = document.getElementById("signup-confirm-password").value;
+            if (pass !== confirm) {
+                alert("Passwords do not match. Please verify.");
+                e.preventDefault();
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>

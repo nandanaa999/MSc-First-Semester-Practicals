@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Rent Now - Rent & Wear</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+
+    <header>
+
+        <a href="index.html" class="logo">
+            Rent <span>& Wear</span>
+        </a>
+
+        <nav id="main-nav">
+            <a href="index.html">Home</a>
+            <a href="clothing.html">Clothing Collection</a>
+        </nav>
+
+        <div id="nav-user-area">
+            <a href="auth.html" class="nav-button">Sign In / Sign Up</a>
+        </div>
+
+    </header>
+
+
+    <section class="page-title">
+
+        <p class="cursive">Reservation Portal</p>
+
+        <h1>RENT YOUR OUTFIT</h1>
+
+        <p>
+            Complete your reservation details below to book your premium outfit for your special occasion.
+        </p>
+
+    </section>
+
+    <!-- Active User Session Greeting Banner -->
+    <div id="session-banner" style="display: none; max-width: 650px; margin: 0 auto 25px;"></div>
+
+    <!-- Login Required Prompt (Shown for Unauthenticated Guests by default) -->
+    <div id="guest-lock-container" class="auth-page-container" style="margin: 20px auto 60px;">
+        <div class="auth-card" style="padding: 35px; text-align: center;">
+            <span style="font-size: 45px;">🔒</span>
+            <h2 style="margin: 15px 0 8px; color: #542b2b;">Login Required to Rent Outfits</h2>
+            <p style="color: #736762; font-size: 15px; max-width: 420px; margin: 0 auto 25px;">
+                "Rent Now" is reserved for registered customers. Please log in or create an account to access the reservation portal.
+            </p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <a href="auth.html?redirect=rent.html" class="button" style="padding: 12px 24px;">Log In</a>
+                <a href="auth.html?tab=signup&redirect=rent.html" class="button outline" style="padding: 12px 24px;">Sign Up Free</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rental Reservation Form (Hidden until Customer User is logged in) -->
+    <form id="rentalForm" action="rental" method="POST" onsubmit="return validateForm(event)" style="display: none;">
+
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;">
+            <h2>Customer Details</h2>
+            <span style="font-size: 12px; color: #736762;">🔒 Verified Account Information</span>
+        </div>
+
+        <div id="form-errors" style="display: none;"></div>
+
+        <label for="customer_name">
+            Full Name <span id="customer_name_lock" class="field-lock-badge" style="display:none;">🔒 Account Name</span>
+        </label>
+        <input type="text"
+               id="customer_name"
+               name="customer_name"
+               placeholder="e.g. customer1"
+               required>
+
+        <label for="email">
+            Email Address <span id="email_lock" class="field-lock-badge" style="display:none;">🔒 Account Email</span>
+        </label>
+        <input type="email"
+               id="email"
+               name="email"
+               placeholder="you@example.com"
+               required>
+
+        <label for="mobile">
+            Phone Number <span id="mobile_lock" class="field-lock-badge" style="display:none;">🔒 Account Contact</span>
+        </label>
+        <input type="tel"
+               id="mobile"
+               name="mobile"
+               placeholder="10-digit mobile number"
+               pattern="[0-9]{10}"
+               required>
+
+        <label for="address">
+            Delivery Address <span style="font-size: 11px; font-weight: normal; color: #93593b;">(Editable for each order)</span>
+        </label>
+        <input type="text"
+               id="address"
+               name="address"
+               placeholder="Enter complete street address and city"
+               required>
+
+        <h2>Rental Details</h2>
+
+        <label for="clothing_type">What are you looking for?</label>
+        <select id="clothing_type" name="clothing_type" required>
+            <option value="">Select a clothing type</option>
+            <optgroup label="✨ Dresses">
+                <option value="Evening Dress">Evening Dress - ₹600/day</option>
+                <option value="Party Dress">Party Dress - ₹649/day</option>
+                <option value="Velvet Cocktail Dress">Velvet Cocktail Dress - ₹899/day</option>
+                <option value="Floral Maxi Dress">Floral Maxi Dress - ₹549/day</option>
+                <option value="Sequined Mermaid Gown">Sequined Mermaid Gown - ₹949/day</option>
+            </optgroup>
+            <optgroup label="🥻 Sarees">
+                <option value="Designer Saree">Designer Saree - ₹1,300/day</option>
+                <option value="Silk Saree">Silk Saree - ₹1,099/day</option>
+                <option value="Banarasi Brocade Saree">Banarasi Brocade Saree - ₹1,499/day</option>
+                <option value="Georgette Sequin Saree">Georgette Sequin Saree - ₹999/day</option>
+                <option value="Kanjivaram Temple Saree">Kanjivaram Temple Saree - ₹1,649/day</option>
+            </optgroup>
+            <optgroup label="👔 Suits">
+                <option value="Formal Suit">Formal Suit - ₹1,599/day</option>
+                <option value="Party Suit">Party Suit - ₹1,299/day</option>
+                <option value="Classic Tuxedo Suit">Classic Tuxedo Suit - ₹1,899/day</option>
+                <option value="Royal Bandhgala Suit">Royal Bandhgala Suit - ₹1,449/day</option>
+                <option value="Double-Breasted Check Suit">Double-Breasted Check Suit - ₹1,699/day</option>
+            </optgroup>
+            <optgroup label="👑 Sherwanis">
+                <option value="Wedding Sherwani">Wedding Sherwani - ₹1,999/day</option>
+                <option value="Classic Sherwani">Classic Sherwani - ₹1,699/day</option>
+                <option value="Indo-Western Sherwani">Indo-Western Sherwani - ₹1,799/day</option>
+                <option value="Royal Embroidered Sherwani">Royal Embroidered Sherwani - ₹2,199/day</option>
+                <option value="Pastel Floral Sherwani">Pastel Floral Sherwani - ₹1,849/day</option>
+            </optgroup>
+        </select>
+
+        <label for="start_date">Rental Start Date</label>
+        <input type="date"
+               id="start_date"
+               name="start_date"
+               required>
+
+        <label for="return_date">Return Date</label>
+        <input type="date"
+               id="return_date"
+               name="return_date"
+               required>
+
+        <label for="size">
+            Preferred Size <span id="size_lock_badge" class="field-lock-badge" style="display:none; background:#ebdcd6; color:#7a5851;">🔒 Selected Size Locked</span>
+        </label>
+        <select id="size" name="size" required>
+            <option value="">Select your size</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="Free Size">Free Size</option>
+        </select>
+        <div id="size-availability-hint" style="display:none; font-size:12.5px; margin-top:6px; margin-bottom:12px; padding:7px 12px; border-radius:4px; background:#fff8f5; border:1px solid #ebdcd6; color:#7a5851;"></div>
+
+        <!-- Dynamic Live Price Calculation Preview -->
+        <div id="estimate-container" style="display: none;"></div>
+
+        <input type="submit" value="Confirm Reservation →">
+
+    </form>
+
+
+    <!-- Order Tracking Section -->
+    <div class="tracking-section">
+
+        <p class="cursive">Already Booked?</p>
+
+        <h2>Track Your Reservation</h2>
+
+        <p>
+            Enter your registered 10-digit mobile number or booking reference ID to check your reservation status.
+        </p>
+
+        <form action="rental" method="GET" style="width: 100%; padding: 0; border: none; margin: 15px 0 0;">
+            <label for="search_query">Mobile Number or Booking ID</label>
+            <input type="text"
+                   id="search_query"
+                   name="query"
+                   placeholder="e.g. 9876543210 or RW-..."
+                   required>
+
+            <input type="submit" value="Find My Booking →">
+        </form>
+
+    </div>
+
+
+    <footer>
+
+        <p>© 2026 Rent & Wear</p>
+
+    </footer>
+
+</body>
+
+</html>

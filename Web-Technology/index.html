@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Rent & Wear</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+
+    <header>
+
+        <a href="index.html" class="logo">
+            RENT <span>& WEAR</span>
+        </a>
+
+        <nav id="main-nav">
+            <a href="index.html">Home</a>
+            <a href="clothing.html">Clothing Collection</a>
+        </nav>
+
+        <div id="nav-user-area">
+            <a href="auth.html" class="nav-button">Sign In / Sign Up</a>
+        </div>
+
+    </header>
+
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <p class="cursive">Look Great, Rent Smart</p>
+
+            <h1>
+                Wear the Outfit of Your Dreams,
+                Without Buying It.
+            </h1>
+
+            <p>
+                Discover stylish outfits for weddings,
+                parties and special occasions.
+                Rent the look you love at an affordable price.
+            </p>
+
+            <a href="clothing.html" class="button">
+                Explore Collection
+            </a>
+
+            <a href="auth.html?redirect=rent.html" class="button outline hero-rent-btn">
+                Sign In to Rent
+            </a>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <img src="dress_evening.jpg" alt="Evening Dress">
+
+            <p>
+                Featured Evening Dress · ₹600/day
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <p class="cursive">Why Choose Us</p>
+
+        <h2>The Rent & Wear Experience</h2>
+
+        <div class="boxes">
+
+            <div>
+                <h3>Curated Clothing</h3>
+                <p>
+                    20 designer dresses, sarees, suits and sherwanis.
+                </p>
+            </div>
+
+            <div>
+                <h3>Affordable Rentals</h3>
+                <p>
+                    Get the luxury look you love starting from ₹549/day.
+                </p>
+            </div>
+
+            <div>
+                <h3>Easy Process</h3>
+                <p>
+                    Choose your outfit, dates and size with live estimates.
+                </p>
+            </div>
+
+            <div>
+                <h3>Easy Return</h3>
+                <p>
+                    Wear your outfit and return it hassle-free after use.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <p class="cursive">Our Collections</p>
+
+        <h2>Explore by Category</h2>
+
+        <div class="category-box">
+
+            <a href="clothing.html#dresses-section">
+                <img src="dress_cocktail.jpg" alt="Dresses">
+                <h3>Dresses (5)</h3>
+            </a>
+
+            <a href="clothing.html#sarees-section">
+                <img src="saree_banarasi.jpg" alt="Sarees">
+                <h3>Sarees (5)</h3>
+            </a>
+
+            <a href="clothing.html#suits-section">
+                <img src="suit_tuxedo.jpg" alt="Suits">
+                <h3>Suits (5)</h3>
+            </a>
+
+            <a href="clothing.html#sherwanis-section">
+                <img src="sherwani_indowestern.jpg" alt="Sherwanis">
+                <h3>Sherwanis (5)</h3>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED TRENDING CAROUSEL ON HOME PAGE -->
+    <section class="carousel-section" id="featured-section">
+        <div class="category-header">
+            <h2 class="category-title">
+                ✨ Trending Spotlight
+                <span class="category-badge">Featured Picks</span>
+            </h2>
+            <div class="carousel-controls">
+                <span class="autoplay-indicator">Auto</span>
+                <button type="button" class="carousel-btn prev-btn" aria-label="Previous Featured" onclick="scrollCarousel('featured-track', -1)">❮</button>
+                <button type="button" class="carousel-btn next-btn" aria-label="Next Featured" onclick="scrollCarousel('featured-track', 1)">❯</button>
+            </div>
+        </div>
+
+        <div class="carousel-container">
+            <div class="carousel-track" id="featured-track">
+
+                <div class="clothing-card">
+                    <div>
+                        <img src="dress_cocktail.jpg" alt="Velvet Cocktail Dress">
+                        <h3>Velvet Cocktail Dress</h3>
+                        <p>Luxurious emerald green velvet wrap dress with sweetheart neckline.</p>
+                    </div>
+                    <div>
+                        <p class="price">₹899 / day</p>
+                        <a href="clothing.html#dresses-section" class="button" style="display:block; text-align:center; padding:9px 12px; margin-bottom:8px;">View Details</a>
+                        <a href="rent.html?item=Velvet%20Cocktail%20Dress" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+
+                <div class="clothing-card">
+                    <div>
+                        <img src="saree_banarasi.jpg" alt="Banarasi Brocade Saree">
+                        <h3>Banarasi Brocade Saree</h3>
+                        <p>Opulent royal blue silk weave embellished with golden zari floral motifs.</p>
+                    </div>
+                    <div>
+                        <p class="price">₹1,499 / day</p>
+                        <a href="clothing.html#sarees-section" class="button" style="display:block; text-align:center; padding:9px 12px; margin-bottom:8px;">View Details</a>
+                        <a href="rent.html?item=Banarasi%20Brocade%20Saree" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+
+                <div class="clothing-card">
+                    <div>
+                        <img src="suit_tuxedo.jpg" alt="Classic Tuxedo Suit">
+                        <h3>Classic Tuxedo Suit</h3>
+                        <p>Tailored midnight black tuxedo with satin shawl lapel and bow tie.</p>
+                    </div>
+                    <div>
+                        <p class="price">₹1,899 / day</p>
+                        <a href="clothing.html#suits-section" class="button" style="display:block; text-align:center; padding:9px 12px; margin-bottom:8px;">View Details</a>
+                        <a href="rent.html?item=Classic%20Tuxedo%20Suit" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+
+                <div class="clothing-card">
+                    <div>
+                        <img src="sherwani_indowestern.jpg" alt="Indo-Western Sherwani">
+                        <h3>Indo-Western Sherwani</h3>
+                        <p>Modern asymmetrical wine velvet jacket with drape cowl kurta.</p>
+                    </div>
+                    <div>
+                        <p class="price">₹1,799 / day</p>
+                        <a href="clothing.html#sherwanis-section" class="button" style="display:block; text-align:center; padding:9px 12px; margin-bottom:8px;">View Details</a>
+                        <a href="rent.html?item=Indo-Western%20Sherwani" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+
+                <div class="clothing-card">
+                    <div>
+                        <img src="dress_mermaid.jpg" alt="Sequined Mermaid Gown">
+                        <h3>Sequined Mermaid Gown</h3>
+                        <p>Dazzling rose gold sequin couture gown with sweeping trumpet train.</p>
+                    </div>
+                    <div>
+                        <p class="price">₹949 / day</p>
+                        <a href="clothing.html#dresses-section" class="button" style="display:block; text-align:center; padding:9px 12px; margin-bottom:8px;">View Details</a>
+                        <a href="rent.html?item=Sequined%20Mermaid%20Gown" class="small-button">Rent Now</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="carousel-dots" id="featured-dots"></div>
+    </section>
+
+
+    <section class="steps-section">
+
+        <p class="cursive">Simple by Design</p>
+
+        <h2>Your Rental in Three Easy Steps</h2>
+
+        <div class="steps-container">
+
+            <div class="step-card">
+
+                <img src="dress_evening.jpg" alt="Pick a Style">
+
+                <p class="step-number">01</p>
+
+                <h3>Pick a Style</h3>
+
+                <p>
+                    Browse our collection and
+                    choose your favourite outfit.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <img src="saree_designer.jpg" alt="Choose Your Dates">
+
+                <p class="step-number">02</p>
+
+                <h3>Choose Your Dates</h3>
+
+                <p>
+                    Select the dates for which
+                    you need your outfit.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <img src="suit_formal.jpg" alt="Wear and Return">
+
+                <p class="step-number">03</p>
+
+                <h3>Wear & Return</h3>
+
+                <p>
+                    Enjoy your outfit and return it
+                    after your rental period.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="cta">
+
+        <p class="cursive">Reserve Your Style</p>
+
+        <h2>Let's find your perfect rental.</h2>
+
+        <a href="rent.html" class="button">
+            Reserve Your Outfit
+        </a>
+
+    </section>
+
+
+    <footer>
+
+        <h3>RENT & WEAR</h3>
+
+        <p>Dress boldly. Rent consciously.</p>
+
+        <p>© 2026 Rent & Wear</p>
+
+    </footer>
+
+</body>
+
+</html>
